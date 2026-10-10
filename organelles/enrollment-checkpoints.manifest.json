@@ -1,0 +1,87 @@
+{
+  "schema_version": "1",
+  "name": "enrollment-checkpoints",
+  "codon": "ec",
+  "version": "0.1.0",
+  "description": "human-gated enrollment checkpoint queue: enqueue, advance, list (organelle)",
+  "contracts": [
+    {
+      "op": "enqueue",
+      "description": "enqueue a provider enrollment checkpoint (human-gated steps explicit)",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "provider_id"
+        ],
+        "properties": {
+          "provider_id": {
+            "type": "string"
+          },
+          "requires_human": {
+            "type": "boolean"
+          },
+          "human_note": {
+            "type": "string"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.checkpoints.write"
+    },
+    {
+      "op": "advance",
+      "description": "advance a checkpoint's enrollment state",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "provider_id",
+          "to_state"
+        ],
+        "properties": {
+          "provider_id": {
+            "type": "string"
+          },
+          "to_state": {
+            "type": "string"
+          },
+          "human_confirmed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.checkpoints.write"
+    },
+    {
+      "op": "pending_human",
+      "description": "checkpoints blocked on a human",
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "op": "list",
+      "description": "all checkpoints",
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ],
+  "authority": {
+    "mutation_class": "write",
+    "declared_valence": "candidate",
+    "required_capability": "lanectl.checkpoints.write",
+    "granted_capabilities": [
+      "lanectl.checkpoints.write"
+    ]
+  },
+  "transports": [
+    "native",
+    "unix_socket"
+  ],
+  "receipt_policy": {
+    "content_addressed": true,
+    "algorithm": "sha256",
+    "chain": true
+  }
+}

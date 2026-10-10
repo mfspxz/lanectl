@@ -1,0 +1,14 @@
+# Enrollment policy: who may advance, and where humans are mandatory.
+[checkpoints]
+# states that always require explicit human confirmation to enter
+human_required = ["ACCOUNT_CONFIRMED", "CREDENTIALS_REGISTERED", "API_ACCESS_VERIFIED"]
+
+[automation]
+allow_automated_enrollment = false   # no authorized automated enrollment path exists on record
+allow_captcha_handling = false       # never
+allow_identity_rotation = false      # never
+allow_quota_evasion = false          # never
+
+[prohibited]
+# candidates with free_tier_policy = Prohibited can never reach ACCOUNT_CONFIRMED
+block_account_confirmed = true

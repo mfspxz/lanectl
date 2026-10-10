@@ -1,0 +1,155 @@
+{
+  "schema_version": "1",
+  "name": "provisioning-engine",
+  "codon": "pe",
+  "version": "0.1.0",
+  "description": "plan -> approve -> provision lane lifecycle, idempotent and receipted (organelle)",
+  "contracts": [
+    {
+      "op": "add_lane",
+      "description": "register a compute lane with the engine",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "lane"
+        ],
+        "properties": {
+          "lane": {
+            "type": "object"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.provision"
+    },
+    {
+      "op": "plan",
+      "description": "preflight + plan generation for a lane (cost/quota gates first)",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "lane_id",
+          "cpu",
+          "ram_mib"
+        ],
+        "properties": {
+          "lane_id": {
+            "type": "string"
+          },
+          "cpu": {
+            "type": "integer"
+          },
+          "ram_mib": {
+            "type": "integer"
+          },
+          "gpu_model": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          }
+        }
+      },
+      "mutation_class": "external_effect",
+      "required_capability": "lanectl.provision"
+    },
+    {
+      "op": "provision",
+      "description": "provision from an approved plan (explicit approval required; idempotent)",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "lane_id",
+          "plan_id",
+          "idempotency_key",
+          "approved"
+        ],
+        "properties": {
+          "lane_id": {
+            "type": "string"
+          },
+          "plan_id": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          },
+          "approved": {
+            "type": "boolean"
+          }
+        }
+      },
+      "mutation_class": "external_effect",
+      "required_capability": "lanectl.provision"
+    },
+    {
+      "op": "destroy",
+      "description": "destroy a lane resource (requires explicit destruction policy)",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "lane_id"
+        ],
+        "properties": {
+          "lane_id": {
+            "type": "string"
+          },
+          "destruction_allowed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "mutation_class": "external_effect",
+      "required_capability": "lanectl.provision"
+    },
+    {
+      "op": "mark_operational",
+      "description": "mark a lane operational",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "lane_id"
+        ],
+        "properties": {
+          "lane_id": {
+            "type": "string"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.provision"
+    },
+    {
+      "op": "lane",
+      "description": "return one lane's state",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "lane_id"
+        ],
+        "properties": {
+          "lane_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "authority": {
+    "mutation_class": "external_effect",
+    "declared_valence": "candidate",
+    "required_capability": "lanectl.provision",
+    "granted_capabilities": [
+      "lanectl.provision"
+    ]
+  },
+  "transports": [
+    "native",
+    "unix_socket"
+  ],
+  "receipt_policy": {
+    "content_addressed": true,
+    "algorithm": "sha256",
+    "chain": true
+  }
+}

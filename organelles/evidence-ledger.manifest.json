@@ -1,0 +1,83 @@
+{
+  "schema_version": "1",
+  "name": "evidence-ledger",
+  "codon": "el",
+  "version": "0.1.0",
+  "description": "append-only hash-chained audit events; every receipt commits to the previous digest (organelle)",
+  "contracts": [
+    {
+      "op": "append",
+      "description": "append one audit event; returns the receipt",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "subject_id",
+          "event_type",
+          "actor",
+          "input_digest",
+          "result_digest",
+          "outcome"
+        ],
+        "properties": {
+          "subject_id": {
+            "type": "string"
+          },
+          "event_type": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "input_digest": {
+            "type": "string"
+          },
+          "result_digest": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outcome": {
+            "type": "string"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.ledger.write"
+    },
+    {
+      "op": "verify",
+      "description": "replay the chain; fails on any modification",
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "op": "count",
+      "description": "number of receipts in the ledger",
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ],
+  "authority": {
+    "mutation_class": "write",
+    "declared_valence": "candidate",
+    "required_capability": "lanectl.ledger.write",
+    "granted_capabilities": [
+      "lanectl.ledger.write"
+    ]
+  },
+  "transports": [
+    "native",
+    "unix_socket"
+  ],
+  "receipt_policy": {
+    "content_addressed": true,
+    "algorithm": "sha256",
+    "chain": true
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": "1",
+  "name": "provider-adapter",
+  "codon": "pd",
+  "version": "0.1.0",
+  "description": "provider boundary: capabilities, auth, eligibility, quotas, plan/provision/destroy over the ProviderAdapter contract (organelle)",
+  "contracts": [
+    {
+      "op": "capabilities",
+      "description": "report what a backend supports (never fabricated)",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "backend": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "op": "auth_status",
+      "description": "validate credentials against the provider",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "backend": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "op": "eligibility",
+      "description": "inspect free-tier eligibility",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "backend": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "op": "quota",
+      "description": "inspect current quotas (measured, not advertised)",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "backend": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "op": "plan",
+      "description": "plan a compute request",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "cpu",
+          "ram_mib"
+        ],
+        "properties": {
+          "backend": {
+            "type": "string"
+          },
+          "cpu": {
+            "type": "integer"
+          },
+          "ram_mib": {
+            "type": "integer"
+          }
+        }
+      },
+      "mutation_class": "external_effect",
+      "required_capability": "lanectl.provider"
+    },
+    {
+      "op": "provision",
+      "description": "provision from a plan JSON (external side effect)",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "plan"
+        ],
+        "properties": {
+          "backend": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "object"
+          }
+        }
+      },
+      "mutation_class": "external_effect",
+      "required_capability": "lanectl.provider"
+    },
+    {
+      "op": "destroy",
+      "description": "destroy a resource by ref (external side effect)",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "resource"
+        ],
+        "properties": {
+          "backend": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string"
+          }
+        }
+      },
+      "mutation_class": "external_effect",
+      "required_capability": "lanectl.provider"
+    },
+    {
+      "op": "health",
+      "description": "health-check a resource by ref",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "resource"
+        ],
+        "properties": {
+          "backend": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "authority": {
+    "mutation_class": "external_effect",
+    "declared_valence": "candidate",
+    "required_capability": "lanectl.provider",
+    "granted_capabilities": [
+      "lanectl.provider"
+    ]
+  },
+  "transports": [
+    "native",
+    "unix_socket"
+  ],
+  "receipt_policy": {
+    "content_addressed": true,
+    "algorithm": "sha256",
+    "chain": true
+  }
+}

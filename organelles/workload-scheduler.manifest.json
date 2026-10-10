@@ -1,0 +1,88 @@
+{
+  "schema_version": "1",
+  "name": "workload-scheduler",
+  "codon": "ws",
+  "version": "0.1.0",
+  "description": "assign workloads to OPERATIONAL lanes only; every assignment receipted (organelle)",
+  "contracts": [
+    {
+      "op": "register_lane",
+      "description": "register a lane with its verified offer",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "lane",
+          "offer"
+        ],
+        "properties": {
+          "lane": {
+            "type": "object"
+          },
+          "offer": {
+            "type": "object"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.schedule.write"
+    },
+    {
+      "op": "assign",
+      "description": "assign a workload to the best OPERATIONAL lane (fail-closed on no candidate)",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "workload"
+        ],
+        "properties": {
+          "workload": {
+            "type": "object"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.schedule.write"
+    },
+    {
+      "op": "evacuate_lane",
+      "description": "evacuate a lane, returning its offer",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "lane_id"
+        ],
+        "properties": {
+          "lane_id": {
+            "type": "string"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.schedule.write"
+    },
+    {
+      "op": "lane_count",
+      "description": "number of registered lanes",
+      "input_schema": {
+        "type": "object"
+      }
+    }
+  ],
+  "authority": {
+    "mutation_class": "write",
+    "declared_valence": "candidate",
+    "required_capability": "lanectl.schedule.write",
+    "granted_capabilities": [
+      "lanectl.schedule.write"
+    ]
+  },
+  "transports": [
+    "native",
+    "unix_socket"
+  ],
+  "receipt_policy": {
+    "content_addressed": true,
+    "algorithm": "sha256",
+    "chain": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ComputeLane",
+  "type": "object",
+  "required": ["lane_id", "provider_id", "status"],
+  "properties": {
+    "lane_id": { "type": "string", "minLength": 1 },
+    "provider_id": { "type": "string", "minLength": 1 },
+    "account_ref": { "type": ["string", "null"], "description": "secret reference only, never a value" },
+    "resource_ref": { "type": ["string", "null"] },
+    "region": { "type": ["string", "null"] },
+    "cpu_count": { "type": ["integer", "null"], "minimum": 0 },
+    "ram_mib": { "type": ["integer", "null"], "minimum": 0 },
+    "gpu_model": { "type": ["string", "null"] },
+    "gpu_memory_mib": { "type": ["integer", "null"], "minimum": 0 },
+    "storage_gib": { "type": ["integer", "null"], "minimum": 0 },
+    "monthly_free_allowance": { "type": ["number", "null"] },
+    "observed_cost": { "type": ["number", "null"] },
+    "quota_remaining": { "type": ["number", "null"] },
+    "status": { "type": "string" }
+  }
+}
