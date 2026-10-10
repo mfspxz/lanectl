@@ -153,8 +153,8 @@ README spot check found no unsourced claims in this pass. Oral footnotes must be
 
 ## Commits
 
-- TBD
-- TBD
+- Submodule commit (crates/evidence-ledger): `b975a8e` (R-3 head() + bounds)
+- Parent commit: `f2c21fe` (submodule bump + AUDIT-APPLICATION.md)
 
 ## Test counts
 
