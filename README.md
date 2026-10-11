@@ -1,3 +1,5 @@
+[Active R&D Lab] — no CI wired to this repo; active development, expect rough edges.
+
 # lanectl — 108-lane compute control plane
 
 Rust implementation of the 108-lane provider enrollment + compute scheduler spec.
