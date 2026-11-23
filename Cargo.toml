@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/lane-core",
+    "crates/provider-registry",
+    "crates/provider-adapter-api",
+    "crates/enrollment-checkpoints",
+    "crates/credential-vault",
+    "crates/provisioning-engine",
+    "crates/quota-accounting",
+    "crates/cost-governor",
+    "crates/health-monitor",
+    "crates/workload-scheduler",
+    "crates/evidence-ledger",
+    "crates/lanectl",
+    "crates/cf-adapter",
+]
+
+[workspace.dependencies]
+lane-core = { path = "crates/lane-core" }
+provider-registry = { path = "crates/provider-registry" }
+provider-adapter-api = { path = "crates/provider-adapter-api" }
+enrollment-checkpoints = { path = "crates/enrollment-checkpoints" }
+credential-vault = { path = "crates/credential-vault" }
+provisioning-engine = { path = "crates/provisioning-engine" }
+quota-accounting = { path = "crates/quota-accounting" }
+cost-governor = { path = "crates/cost-governor" }
+health-monitor = { path = "crates/health-monitor" }
+workload-scheduler = { path = "crates/workload-scheduler" }
+evidence-ledger = { path = "crates/evidence-ledger" }
+cf-adapter = { path = "crates/cf-adapter" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4", features = ["derive"] }
+rusqlite = { version = "0.31", features = ["bundled"] }
+sha2 = "0.10"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1"
+async-trait = "0.1"
+toml = "0.8"

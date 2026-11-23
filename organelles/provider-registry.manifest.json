@@ -1,0 +1,101 @@
+{
+  "schema_version": "1",
+  "name": "provider-registry",
+  "codon": "pr",
+  "version": "0.1.0",
+  "description": "import, validate, classify, and inspect provider candidates (organelle)",
+  "contracts": [
+    {
+      "op": "import",
+      "description": "import provider candidates from JSON; returns the import report",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "providers_json"
+        ],
+        "properties": {
+          "providers_json": {
+            "type": "string"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.registry.write"
+    },
+    {
+      "op": "get",
+      "description": "return one provider candidate by id",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "op": "classify",
+      "description": "classify a provider candidate (free-tier eligibility class)",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "op": "snapshot",
+      "description": "full registry snapshot as JSON",
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "op": "transition_enrollment",
+      "description": "advance a candidate's enrollment state machine",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "id",
+          "to_state"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "to_state": {
+            "type": "string"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.registry.write"
+    }
+  ],
+  "authority": {
+    "mutation_class": "write",
+    "declared_valence": "candidate",
+    "required_capability": "lanectl.registry.write",
+    "granted_capabilities": [
+      "lanectl.registry.write"
+    ]
+  },
+  "transports": [
+    "native",
+    "unix_socket"
+  ],
+  "receipt_policy": {
+    "content_addressed": true,
+    "algorithm": "sha256",
+    "chain": true
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1",
+  "name": "health-monitor",
+  "codon": "hm",
+  "version": "0.1.0",
+  "description": "independent health verification of lanes: measured, never assumed (organelle)",
+  "contracts": [
+    {
+      "op": "register_lane",
+      "description": "register a lane for health tracking",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "lane"
+        ],
+        "properties": {
+          "lane": {
+            "type": "object"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.health.write"
+    },
+    {
+      "op": "check",
+      "description": "run a health check against the lane's resource via its adapter",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "lane_id"
+        ],
+        "properties": {
+          "lane_id": {
+            "type": "string"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.health.write"
+    },
+    {
+      "op": "last_report",
+      "description": "last health report recorded for a lane",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "lane_id"
+        ],
+        "properties": {
+          "lane_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "authority": {
+    "mutation_class": "write",
+    "declared_valence": "candidate",
+    "required_capability": "lanectl.health.write",
+    "granted_capabilities": [
+      "lanectl.health.write"
+    ]
+  },
+  "transports": [
+    "native",
+    "unix_socket"
+  ],
+  "receipt_policy": {
+    "content_addressed": true,
+    "algorithm": "sha256",
+    "chain": true
+  }
+}

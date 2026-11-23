@@ -1,0 +1,33 @@
+{
+  "codon": "pd",
+  "organelle": "provider-adapter",
+  "execution_personality": {
+    "filesystem": {
+      "mode": "none",
+      "allowlist": []
+    },
+    "network": "egress-allowlist (cloudflare backend only; via vendored skill CLIs)",
+    "process": "spawn-subprocess (python helpers for cloudflare backend)",
+    "devices": "none",
+    "secrets": "vault-ref-only (adapter never sees credential values)",
+    "platform": "linux-userland",
+    "sandbox": "none"
+  },
+  "kill_semantics": {
+    "policy": "suspend-first per fabric doctrine",
+    "suspend": "no-op (in-memory state only; restart loses pending queue)",
+    "kill": "drop in-flight; host emits final receipt",
+    "state": "ephemeral-in-memory (declared; restart loses un-checkpointed queue)"
+  },
+  "resource_envelope": {
+    "cpu_cores": 1,
+    "memory_mb": 256,
+    "wall_time_s": 30,
+    "io": "none"
+  },
+  "provenance": {
+    "manifest_hash_pinned_in_receipts": true,
+    "build_source_commit": "<filled at registration>",
+    "valence": "candidate (live provider boundary; manual backend honestly reports unsupported)"
+  }
+}

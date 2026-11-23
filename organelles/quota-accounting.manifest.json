@@ -1,0 +1,116 @@
+{
+  "schema_version": "1",
+  "name": "quota-accounting",
+  "codon": "qa",
+  "version": "0.1.0",
+  "description": "quota snapshots, safe envelopes, remaining-quota tracking (organelle)",
+  "contracts": [
+    {
+      "op": "record",
+      "description": "record a measured quota snapshot for a provider",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "provider_id",
+          "quotas"
+        ],
+        "properties": {
+          "provider_id": {
+            "type": "string"
+          },
+          "quotas": {
+            "type": "object"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.quota.write"
+    },
+    {
+      "op": "remaining",
+      "description": "remaining units for one quota",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "provider_id",
+          "quota"
+        ],
+        "properties": {
+          "provider_id": {
+            "type": "string"
+          },
+          "quota": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "op": "reserve",
+      "description": "reserve quota units (fails closed when insufficient)",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "provider_id",
+          "quota",
+          "amount"
+        ],
+        "properties": {
+          "provider_id": {
+            "type": "string"
+          },
+          "quota": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      },
+      "mutation_class": "write",
+      "required_capability": "lanectl.quota.write"
+    },
+    {
+      "op": "check",
+      "description": "check a planned consumption map against remaining quotas",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "provider_id",
+          "planned"
+        ],
+        "properties": {
+          "provider_id": {
+            "type": "string"
+          },
+          "planned": {
+            "type": "object"
+          },
+          "limits": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ],
+  "authority": {
+    "mutation_class": "write",
+    "declared_valence": "candidate",
+    "required_capability": "lanectl.quota.write",
+    "granted_capabilities": [
+      "lanectl.quota.write"
+    ]
+  },
+  "transports": [
+    "native",
+    "unix_socket"
+  ],
+  "receipt_policy": {
+    "content_addressed": true,
+    "algorithm": "sha256",
+    "chain": true
+  }
+}

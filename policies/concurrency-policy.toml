@@ -1,0 +1,10 @@
+# Bounded concurrency for enrollment/provisioning workers.
+[limits]
+max_concurrent_enrollments = 4
+max_concurrent_provisions = 2
+max_concurrent_health_checks = 8
+
+[retry]
+max_attempts = 5
+base_backoff_ms = 1000
+backoff_jitter = true   # exponential backoff with jitter

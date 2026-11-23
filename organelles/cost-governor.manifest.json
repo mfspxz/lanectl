@@ -1,0 +1,75 @@
+{
+  "schema_version": "1",
+  "name": "cost-governor",
+  "codon": "cg",
+  "version": "0.1.0",
+  "description": "spend safety governor: zero unapproved spend default, fail-closed ceilings (organelle)",
+  "contracts": [
+    {
+      "op": "gate",
+      "description": "evaluate a cost estimate against the policy (blocked unless within ceiling)",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "compute": {
+            "type": "number"
+          },
+          "storage": {
+            "type": "number"
+          },
+          "network": {
+            "type": "number"
+          },
+          "ip_addresses": {
+            "type": "number"
+          },
+          "overage_risk": {
+            "type": "number"
+          },
+          "approved": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "op": "policy",
+      "description": "return the active cost policy",
+      "input_schema": {
+        "type": "object"
+      }
+    },
+    {
+      "op": "from_toml",
+      "description": "build a governor from a TOML policy string (stateless check)",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "toml"
+        ],
+        "properties": {
+          "toml": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "authority": {
+    "mutation_class": "read_only",
+    "declared_valence": "proven",
+    "required_capability": null,
+    "granted_capabilities": []
+  },
+  "transports": [
+    "native",
+    "unix_socket",
+    "mcp",
+    "rest"
+  ],
+  "receipt_policy": {
+    "content_addressed": true,
+    "algorithm": "sha256",
+    "chain": true
+  }
+}

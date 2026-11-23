@@ -1,0 +1,8 @@
+# Data classification for the scheduler (spec §8).
+[sensitive]
+# providers approved for Sensitive workloads (provider_ids). Empty = none approved yet.
+approved_providers = []
+
+[rules]
+never_schedule_sensitive_on_unapproved = true
+advertised_allowance_is_not_capacity = true

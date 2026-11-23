@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: Provider Adapter API
+  version: 0.1.0
+  description: Optional REST/OpenAPI surface over the ProviderAdapter trait. Unsupported operations return 501, never fabricated success.
+paths:
+  /capabilities:
+    get:
+      summary: Adapter capabilities
+      responses: { '200': { description: capabilities }, '501': { description: unsupported } }
+  /credentials/validate:
+    post:
+      summary: Validate registered credential reference
+      responses: { '200': { description: auth status }, '501': { description: unsupported } }
+  /eligibility:
+    get:
+      summary: Inspect eligibility
+      responses: { '200': { description: eligibility }, '501': { description: unsupported } }
+  /quotas:
+    get:
+      summary: Inspect quotas
+      responses: { '200': { description: quota snapshot }, '501': { description: unsupported } }
+  /plan:
+    post:
+      summary: Generate a provisioning plan (digest persisted before side effects)
+      responses: { '200': { description: plan }, '501': { description: unsupported } }
+  /provision:
+    post:
+      summary: Provision from an approved plan (idempotent)
+      responses: { '200': { description: resource ref }, '409': { description: approval required }, '501': { description: unsupported } }
+  /health:
+    get:
+      summary: Health check a resource
+      responses: { '200': { description: health report }, '501': { description: unsupported } }
+  /destroy:
+    delete:
+      summary: Destroy a resource (requires destruction policy)
+      responses: { '200': { description: destroy receipt }, '403': { description: destruction not permitted }, '501': { description: unsupported } }

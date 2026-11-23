@@ -1,0 +1,4 @@
+# Cost governor policy. Default-deny: zero unapproved spend.
+max_unapproved_spend = 0.0
+hard_ceiling = 0.0
+currency = "USD"

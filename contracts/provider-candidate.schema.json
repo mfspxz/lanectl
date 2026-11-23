@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProviderCandidate",
+  "type": "object",
+  "required": ["provider_id", "name", "category", "free_tier_policy", "enrollment_mode", "provisioning_mode", "status"],
+  "properties": {
+    "provider_id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "category": { "enum": ["Compute", "Gpu", "Inference", "Storage", "DeveloperPlatform"] },
+    "signup_url": { "type": ["string", "null"] },
+    "documentation_url": { "type": ["string", "null"] },
+    "terms_url": { "type": ["string", "null"] },
+    "free_tier_policy": { "enum": ["Unknown", "Eligible", "Restricted", "Prohibited"] },
+    "account_model": { "enum": ["Individual", "Organization", "Project", "Unknown"] },
+    "enrollment_mode": { "enum": ["Api", "Cli", "OAuth", "Manual", "Unsupported"] },
+    "provisioning_mode": { "enum": ["Api", "Cli", "Terraform", "Manual", "Unsupported"] },
+    "credential_method": { "enum": ["OAuth", "ApiKey", "Iam", "Ssh", "Manual", "Unknown"] },
+    "region_constraints": { "type": "array", "items": { "type": "string" } },
+    "verification_method": { "type": "array", "items": { "type": "string" } },
+    "status": { "type": "string" },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "free_tier_policy": { "const": "Prohibited" } } },
+      "then": { "properties": { "enrollment_mode": { "enum": ["Manual", "Unsupported", "OAuth"] } } }
+    }
+  ]
+}
